@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MINI EVENT | วันวานของฉันในตอนนั้น BCU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Noto Sans Thai',sans-serif;
+    background:#ffffff;
+    color:#222;
+    overflow-x:hidden;
+    line-height:1.9;
+}
+
+/* background */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 10% 20%, rgba(255,182,193,.35), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(173,216,230,.35), transparent 30%),
+    radial-gradient(circle at 70% 80%, rgba(255,228,181,.30), transparent 30%),
+    radial-gradient(circle at 30% 90%, rgba(221,160,221,.25), transparent 30%);
+    animation:bgMove 18s ease infinite alternate;
+    z-index:-3;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    backdrop-filter:blur(80px);
+    z-index:-2;
+}
+
+@keyframes bgMove{
+    0%{
+        transform:scale(1) rotate(0deg);
+    }
+    100%{
+        transform:scale(1.2) rotate(5deg);
+    }
+}
+
+.rainbow-line{
+    position:fixed;
+    top:0;
+    left:-50%;
+    width:200%;
+    height:4px;
+    background:linear-gradient(
+    90deg,
+    #ffb6c1,
+    #ffd6a5,
+    #fdffb6,
+    #caffbf,
+    #9bf6ff,
+    #a0c4ff,
+    #bdb2ff,
+    #ffc6ff,
+    #ffb6c1
+    );
+    animation:rainbow 8s linear infinite;
+    z-index:999;
+}
+
+@keyframes rainbow{
+    0%{
+        transform:translateX(0);
+    }
+    100%{
+        transform:translateX(50%);
+    }
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    margin:auto;
+    padding:28px 22px 120px;
+    position:relative;
+}
+
+/* hero */
+
+.hero{
+    padding-top:70px;
+    padding-bottom:60px;
+    text-align:center;
+    position:relative;
+}
+
+.blur-box{
+    position:relative;
+    padding:38px 24px;
+    border-radius:34px;
+    background:rgba(255,255,255,.45);
+    border:1px solid rgba(255,255,255,.65);
+    backdrop-filter:blur(25px);
+    box-shadow:
+    0 10px 40px rgba(255,182,193,.20),
+    0 0 40px rgba(173,216,230,.15);
+    overflow:hidden;
+}
+
+.blur-box::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:linear-gradient(
+    130deg,
+    rgba(255,192,203,.4),
+    rgba(173,216,230,.2),
+    rgba(255,228,181,.2),
+    rgba(221,160,221,.3)
+    );
+    z-index:-1;
+    filter:blur(20px);
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 16px;
+    border-radius:999px;
+    background:rgba(255,255,255,.7);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:#777;
+    margin-bottom:18px;
+    backdrop-filter:blur(10px);
+}
+
+h1{
+    font-size:2.6rem;
+    line-height:1.2;
+    font-weight:800;
+    margin-bottom:16px;
+    background:linear-gradient(
+    90deg,
+    #ff9eb5,
+    #b0c9ff,
+    #cab8ff,
+    #ffb6d9
+    );
+    background-size:300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:textShine 8s linear infinite;
+}
+
+@keyframes textShine{
+    0%{
+        background-position:0%;
+    }
+    100%{
+        background-position:300%;
+    }
+}
+
+.subtitle{
+    font-size:1rem;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.hash{
+    display:inline-block;
+    margin-top:10px;
+    font-weight:700;
+    color:#888;
+    font-size:.95rem;
+}
+
+/* sections */
+
+section{
+    margin-top:70px;
+    position:relative;
+}
+
+.section-title{
+    font-size:1.5rem;
+    font-weight:800;
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#222;
+}
+
+.section-title::before{
+    content:"";
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:linear-gradient(
+    135deg,
+    #ffcad4,
+    #cdb4db,
+    #a2d2ff
+    );
+    box-shadow:0 0 20px rgba(255,182,193,.6);
+}
+
+.text{
+    color:#555;
+    font-size:.98rem;
+    margin-bottom:20px;
+}
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.card{
+    position:relative;
+    padding:24px;
+    border-radius:28px;
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.8);
+    box-shadow:
+    0 10px 30px rgba(200,200,255,.12);
+}
+
+.card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:28px;
+    padding:1px;
+    background:linear-gradient(
+    135deg,
+    rgba(255,192,203,.5),
+    rgba(173,216,230,.2),
+    rgba(255,228,181,.3)
+    );
+    -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+}
+
+.card h3{
+    font-size:1.05rem;
+    margin-bottom:12px;
+    color:#222;
+}
+
+.card p{
+    color:#666;
+    font-size:.95rem;
+}
+
+/* steps */
+
+.steps{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.step{
+    position:relative;
+    padding-left:60px;
+}
+
+.step-number{
+    position:absolute;
+    left:0;
+    top:0;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    background:linear-gradient(
+    135deg,
+    #ffd6e0,
+    #d6e8ff
+    );
+    box-shadow:0 5px 20px rgba(180,180,255,.15);
+}
+
+/* quote */
+
+.quote{
+    margin-top:40px;
+    padding:32px;
+    border-radius:34px;
+    background:linear-gradient(
+    135deg,
+    rgba(255,245,248,.8),
+    rgba(244,248,255,.9)
+    );
+    font-size:1.1rem;
+    font-weight:500;
+    color:#555;
+    position:relative;
+    overflow:hidden;
+}
+
+.quote::before{
+    content:"✦";
+    position:absolute;
+    right:24px;
+    top:12px;
+    font-size:2rem;
+    color:#ffd4e5;
+}
+
+.footer{
+    margin-top:90px;
+    text-align:center;
+    color:#999;
+    font-size:.82rem;
+    padding-bottom:40px;
+}
+
+/* floating sparkle */
+
+.sparkle{
+    position:fixed;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:white;
+    box-shadow:
+    0 0 15px rgba(255,255,255,.9),
+    0 0 30px rgba(255,192,203,.7);
+    animation:float 10s linear infinite;
+    opacity:.7;
+}
+
+.sparkle:nth-child(1){
+    top:10%;
+    left:15%;
+    animation-duration:8s;
+}
+
+.sparkle:nth-child(2){
+    top:30%;
+    left:80%;
+    animation-duration:12s;
+}
+
+.sparkle:nth-child(3){
+    top:70%;
+    left:20%;
+    animation-duration:9s;
+}
+
+.sparkle:nth-child(4){
+    top:85%;
+    left:75%;
+    animation-duration:13s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px) scale(1);
+        opacity:.2;
+    }
+    50%{
+        transform:translateY(-20px) scale(1.4);
+        opacity:.9;
+    }
+    100%{
+        transform:translateY(0px) scale(1);
+        opacity:.2;
+    }
+}
+
+/* responsive */
+
+@media(max-width:480px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .blur-box{
+        padding:30px 18px;
+    }
+
+    .section-title{
+        font-size:1.25rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="rainbow-line"></div>
+
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+
+<div class="container">
+
+    <section class="hero">
+
+        <div class="blur-box">
+
+            <div class="badge">
+                MINI EVENT 17 มิถุนายน 2569
+            </div>
+
+            <h1>
+                วันวานของฉัน<br>
+                ในตอนนั้น BCU
+            </h1>
+
+            <p class="subtitle">
+                ย้อนกลับไปในยุคที่นักวาดถือกระดาษ ดินสอ สแกนภาพลงคอมมู  
+                ก่อนยุคเมาส์ปากกาและโซเชียลมีเดียจะเติบโตอย่างทุกวันนี้
+            </p>
+
+            <div class="hash">
+                #วันวานของฉันในตอนนั้นBCU
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">
+            จุดเริ่มต้นของยุคคอมมูนิตี้นักวาด
+        </h2>
+
+        <p class="text">
+            เมื่อประมาณ 10 กว่าปีก่อน คอมมูนิตี้ออนไลน์จำนวนมากถูกสร้างขึ้นโดยกลุ่มนักวาดภาพ  
+            ในสมัยนั้น “คอมมู” ยังไม่ได้มีสายโรลเพลย์เต็มรูปแบบเหมือนปัจจุบัน  
+            จุดสำคัญที่สุดคือ “การวาดรูปตัวละคร” และ “การสร้างเรื่องราวผ่านภาพ”
+        </p>
+
+        <p class="text">
+            นักวาดหลายคนกลายเป็นขวัญใจเด็ก ๆ ในยุคนั้น  
+            หลายคนเริ่มฝึกวาดรูปเพราะอยากเข้าร่วมคอมมู  
+            อุปกรณ์แรกของพวกเขาไม่ใช่ iPad หรือเมาส์ปากกา  
+            แต่คือกระดาษ A4 ดินสอกด ปากกาหมึกดำ สีไม้ สีเมจิก  
+            และเครื่องสแกนราคาหลักร้อยที่ใช้งานจนพัง
+        </p>
+
+        <p class="text">
+            ภาพวาดส่วนใหญ่มักถูกวาดลงกระดาษก่อน  
+            จากนั้นจึงถ่ายรูปหรือสแกนลงคอม  
+            แล้วนำไปปรับแสง สี และคอนทราสต์เล็กน้อยก่อนโพสต์ลงคอมมูนิตี้
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">
+            แพลตฟอร์มยอดนิยมในยุคนั้น
+        </h2>
+
+        <div class="timeline">
+
+            <div class="card">
+                <h3>เด็กดี / Dek-D</h3>
+                <p>
+                    หนึ่งในศูนย์รวมคอมมูนิตี้นักวาดและนิยายที่ใหญ่ที่สุด  
+                    มีทั้งคอมมูโรงเรียน คอมมูแฟนตาซี และพื้นที่รวม OC มากมาย
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Exteen</h3>
+                <p>
+                    พื้นที่บล็อกยอดนิยมของนักวาดยุคเก่า  
+                    หลายคนลงไดอารี่วาดรูป การ์ตูนสั้น และคอมมิคตอนพิเศษไว้ที่นี่
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Facebook Group</h3>
+                <p>
+                    ช่วงหลังเริ่มมีคอมมูย้ายเข้าสู่กรุ๊ปเฟซบุ๊ก  
+                    พร้อมระบบอัลบั้มภาพ กิจกรรม และการโรลเพลย์ที่เข้าถึงง่ายขึ้น
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>เว็บบอร์ด SMF / Invision</h3>
+                <p>
+                    หลายคอมมูสร้างเว็บไซต์ของตัวเองโดยเฉพาะ  
+                    มีระบบสมัครตัวละคร ส่งโรล และลงภาพอย่างเป็นทางการ
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>MSN และ Skype</h3>
+                <p>
+                    สถานที่รวมตัวของนักวาดยามดึก  
+                    ใช้คุยโรล วาดเล่น ส่งงาน และแชร์สตอรี่กันแบบเรียลไทม์
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">
+            ยุคทองของนักวาดคอมมู
+        </h2>
+
+        <p class="text">
+            ช่วงหนึ่งคอมมูนิตี้เติบโตมากจนเกิดนักวาดชื่อดังจำนวนมาก  
+            หลายคนเริ่มมีฐานแฟนคลับจากการลงภาพในคอมมู  
+            บางคนต่อยอดไปสู่การทำโดจิน คอมมิคออริจินัล  
+            และตีพิมพ์ผลงานกับสำนักพิมพ์จริง
+        </p>
+
+        <p class="text">
+            ยุคนั้นยังเป็นช่วงที่งาน Comic Party และงานโดจินกำลังเติบโต  
+            เด็กหลายคนเริ่มต้นจากการวาดรูปเล่นในคอมมู  
+            ก่อนจะกลายเป็นนักวาดฟรีแลนซ์ นักวาดปกนิยาย  
+            หรือศิลปินประจำสำนักพิมพ์ในเวลาต่อมา
+        </p>
+
+        <p class="text">
+            ตัวอย่างที่หลายคนคุ้นชื่อกัน เช่น “เหน่งธนูซีรี่ย์”  
+            รวมถึงนักวาดอีกมากมายที่เติบโตจากวัฒนธรรมคอมมูและโดจินในยุคนั้น
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">
+            MINI EVENT นี้เล่นอย่างไร?
+        </h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <p>
+                    เปลี่ยนจากการวาดด้วยอุปกรณ์ดิจิทัล  
+                    มาวาดลง “กระดาษ” แบบยุคเก่า
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <p>
+                    ใช้อุปกรณ์อะไรก็ได้ เช่น ดินสอ ปากกา สีไม้ สีเมจิก หรือสีน้ำ
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <p>
+                    ถ่ายรูปหรือสแกนภาพ  
+                    สามารถปรับแสงสีได้เล็กน้อยเหมือนยุคก่อน
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <p>
+                    วาดอะไรก็ได้เกี่ยวกับตัวละคร  
+                    ชีวิตในคอมมู โรลเพลย์ หรือความทรงจำเก่า ๆ
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <p>
+                    ลงผลงานพร้อมติดแท็ก  
+                    #วันวานของฉันในตอนนั้นBCU
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">
+            ความทรงจำที่หลายคนยังคิดถึง
+        </h2>
+
+        <div class="timeline">
+
+            <div class="card">
+                <h3>การรอคอมเมนต์ใต้ภาพ</h3>
+                <p>
+                    ทุกครั้งที่ลงรูป ทุกคนจะลุ้นคอมเมนต์จากเพื่อนในคอมมู  
+                    บางคนรีเฟรชหน้าเว็บทั้งคืนเพื่อรอคนมาตอบ
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>การวาดภาพตอบโรล</h3>
+                <p>
+                    ก่อนจะมีสติกเกอร์และรีแอคชั่น  
+                    หลายคนใช้ “ภาพวาด” เป็นการตอบบทสนทนาแทนคำพูด
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>เสียงสแกนเนอร์และแฟลชจากกล้องมือถือ</h3>
+                <p>
+                    ภาพเบลอบ้าง มืดบ้าง สีเพี้ยนบ้าง  
+                    แต่กลับมีเสน่ห์และเป็นเอกลักษณ์ของยุคนั้น
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>การฝึกวาดไปพร้อมกัน</h3>
+                <p>
+                    หลายคนโตมากับคอมมู  
+                    เรียนรู้กายวิภาค สี และการเล่าเรื่องจากเพื่อนนักวาดในยุคนั้น
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="quote">
+            “เพราะภาพวาดบนกระดาษในวันนั้น  
+            อาจเป็นจุดเริ่มต้นที่ทำให้ใครบางคนกลายเป็นนักวาดในวันนี้”
+        </div>
+
+    </section>
+
+    <div class="footer">
+        MINI EVENT • BCU COMMUNITY • 17 มิถุนายน 2569
+	ขอบคุณเรื่องราวจากทวดเบ๋ว เฬวร้าย และทวดโซ่รูบี้จัง
+    </div>
+
+</div>
+
+</body>
+</html>
+```
